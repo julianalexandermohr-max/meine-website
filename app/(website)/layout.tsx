@@ -3,7 +3,7 @@ import { Anybody, Schibsted_Grotesk } from "next/font/google";
 import Link from "next/link";
 import { Navigation } from "@/components/navigation";
 import { site } from "@/content/site";
-import "./globals.css";
+import "../globals.css";
 
 const anybody = Anybody({
   variable: "--font-anybody",
