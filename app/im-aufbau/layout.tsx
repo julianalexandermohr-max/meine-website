@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "../globals.css";
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
-  subsets: ["latin"],
-});
+/** Enthält nur die Buchstaben von „Im Aufbau“. */
+const robotoSerif = localFont({ src: "./roboto-serif.woff2", weight: "400" });
 
 export const metadata: Metadata = {
-  title: "jam Agency",
+  title: "JAM Agency",
   robots: { index: false, follow: false },
 };
 
+export const viewport: Viewport = { colorScheme: "light" };
+
 export default function ImAufbauLayout({ children }: LayoutProps<"/im-aufbau">) {
   return (
-    <html lang="de" className={`${schibsted.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="de" className="antialiased">
+      <body className={robotoSerif.className}>{children}</body>
     </html>
   );
 }
